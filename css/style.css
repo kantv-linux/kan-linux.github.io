@@ -214,6 +214,32 @@ hr {
   font-weight: 620;
 }
 
+/* language switcher strip (above the main nav) */
+.lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0 0;
+  font-size: 0.815rem;
+}
+.lang-bar a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.05rem 0.12rem;
+}
+.lang-bar a:hover {
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+.lang-bar a.cur {
+  color: var(--text);
+  font-weight: 640;
+}
+.lang-bar .sep {
+  color: var(--faint);
+}
+
 /* ---------- buttons ---------- */
 
 .btn {
@@ -696,7 +722,7 @@ hr {
   margin: 2.85rem 0 0.85rem;
   padding-top: 1.85rem;
   border-top: 1px solid var(--border-soft);
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: 6.25rem;
 }
 .prose h2:first-of-type {
   margin-top: 0;
@@ -707,7 +733,7 @@ hr {
 .prose h3 {
   font-size: 1.145rem;
   margin: 1.85rem 0 0.65rem;
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: 6.25rem;
 }
 
 .prose p,
@@ -738,7 +764,7 @@ hr {
 
 .toc {
   position: sticky;
-  top: 5.25rem;
+  top: 6.25rem;
   padding: 1.15rem 0;
 }
 
