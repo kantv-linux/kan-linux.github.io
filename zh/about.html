@@ -44,12 +44,7 @@
       Kan-Linux 项目旨在打造一个极简、安全、现代的纯 Wayland 桌面操作系统,
       让用户自主选择安装方式:官方预编译二进制、源码编译,或通过
       <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a>
-      安装。系统自带一套精选的开发工具链(GCC、LLVM、Java、Perl、Python、Go、Rust、Node.js)、
-      Firefox、Wireshark、VLC、GIMP、精选终端、精选文件管理器、精选编码 Agent、精选截图工具、
-      各类 CLI 工具,以及精简的桌面 shell(目前是
-      <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">深度定制的 Omarchy 桌面 shell</a>
-      )。它是一个不捆绑办公套件的精简操作系统。理由是:每位用户对装什么软件有自己的偏好,
-      同时我们遵循"约定优于配置"的哲学。
+      安装。
 
 <p>
 <br>
@@ -136,8 +131,8 @@
             <li>针对<strong>单用户桌面工作流</strong>优化,以减小攻击面(受 AOSP 理念启发)。</li>
           <li>
             <strong>源码构建</strong>——基础系统及其组件均由源码编译,
-            仅有少量明确的例外清单:Go、Rust、Firefox、Vulkan SDK 等预编译产物
-            以及用户自行安装的软件。这最大化了 SBOM 的透明度与供应链可审计性。
+            仅有少量明确的例外清单:Firefox 等预编译产物,以及用户自行安装的软件
+            (Go、Rust、Vulkan SDK……)。这最大化了 SBOM 的透明度与供应链可审计性。
           </li>
           <li><strong>有意排除 SELinux,以保持最小 TCB。</strong></li>
           <li>
@@ -183,7 +178,7 @@
           </li>
           <li>
             Kan-Linux 从
-            <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">Omarchy 桌面 shell</a>
+            <a href="https://github.com/kantv-linux/kan-desktop-shell" target="_blank" rel="noopener">Omarchy 桌面 shell</a>
             汲取灵感,并将其集成为我们早期可选的默认桌面 shell。我们把这个
             品味出众的 shell 移植过来,作为上层 UI 示例来展示 Kan-Linux 平台的能力。
             即使未来因不可预期的原因移除或禁用 Omarchy 桌面 shell,整个系统与图形
@@ -288,7 +283,7 @@
         <h2 id="oss">我们对 Linux 社区的贡献</h2>
         <ul class="tag-list">
           <li><a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a> — 真正 Agent 优先(完全离线)的 Linux 发行版内置组件,旨在取代传统 Linux 发行版上的包管理器<li>
-          <li><a href="https://github.com/kan-linux/kan-desktop-shell" target="_blank" rel="noopener">Kan-Desktop-Shell(KDS)</a> — Kan-Linux 中的桌面 shell</li>
+          <li><a href="https://github.com/kantv-linux/kan-desktop-shell" target="_blank" rel="noopener">Kan-Desktop-Shell(KDS)</a> — Kan-Linux 中的桌面 shell</li>
           <li><a href="https://github.com/kan-linux/fcitx5" target="_blank" rel="noopener">fcitx5</a> — 中文输入法</li>
           <li><a href="https://github.com/kan-linux/ggml-hexagon" target="_blank" rel="noopener">ggml-hexagon</a> — 定制版 llama.cpp</li>
           <li><a href="https://github.com/hyprwm/.github/discussions/116" target="_blank" rel="noopener">Hyprland</a> — Wayland 合成器</li>

@@ -42,10 +42,7 @@
       <h1>About Kan-Linux</h1>
 
       Project Kan-Linux aims to deliver a minimalist, secure and modern pure Wayland Desktop-OS, letting users choose what to install from official prebuilt binary, source code or by
-          <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a>
-. It comes with a featured set of development toolchains (GCC, LLVM, Java, Perl, Python, Go, Rust, Node.js), Firefox, Wireshark, VLC, GIMP, featured terminal, featured File Manager, featured Coding Agent, featured snip tool, various CLI tools and a lean desktop shell(currently
-          <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">a highly-customized Omarchy desktop shell</a>
-), it is a bare-bones OS with no bundled office suite. The reasoning is that every user has their own preferences for what to install on their computer, while following the "Convention over Configuration" philosophy.
+          <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a>.
 
 <p>
 <br>
@@ -136,8 +133,8 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
             <li>Optimized for <strong>single-user desktop workflows</strong> to reduce attack surface(inspired by ideas in AOSP).</li>
           <li>
             <strong>Source-built</strong> — the base OS and its components are compiled from
-            source, with a small explicit exception list: prebuilt artifacts such as Go, Rust,
-            Firefox, Vulkan SDK and user-installed software. This maximizes SBOM transparency
+            source, with a small explicit exception list: prebuilt artifacts such as Firefox
+            and user-installed software (Go, Rust, Vulkan SDK, …). This maximizes SBOM transparency
             and supply-chain auditability.
           </li>
           <li><strong>SELinux is excluded intentionally to keep the TCB minimal.</strong></li>
@@ -185,7 +182,7 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
           </li>
           <li>
             Kan-Linux draws inspiration from
-            <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">Omarchy's desktop shell</a>
+            <a href="https://github.com/kantv-linux/kan-desktop-shell" target="_blank" rel="noopener">Omarchy's desktop shell</a>
             and integrates it as our optional early default desktop shell. We port this
             tasteful shell as an upper-layer UI example to show the capabilities of the
             Kan-Linux platform. Even if we remove or disable the Omarchy desktop shell in
@@ -307,7 +304,7 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
         <h2 id="oss">Our contributions to the Linux community</h2>
         <ul class="tag-list">
           <li><a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a> — The truly agent‑first(fully offline) built-in component for Linux distributions, designed to replace traditional package managers on conventional Linux distros<li>
-          <li><a href="https://github.com/kan-linux/kan-desktop-shell" target="_blank" rel="noopener">Kan-Desktop-Shell(KDS)</a> — desktop shell in Kan-Linux</li>
+          <li><a href="https://github.com/kantv-linux/kan-desktop-shell" target="_blank" rel="noopener">Kan-Desktop-Shell(KDS)</a> — desktop shell in Kan-Linux</li>
           <li><a href="https://github.com/kan-linux/fcitx5" target="_blank" rel="noopener">fcitx5</a> — Chinese input method</li>
           <li><a href="https://github.com/kan-linux/ggml-hexagon" target="_blank" rel="noopener">ggml-hexagon</a> — customized llama.cpp</li>
           <li><a href="https://github.com/hyprwm/.github/discussions/116" target="_blank" rel="noopener">Hyprland</a> — Wayland compositor</li>

@@ -91,19 +91,20 @@
 
         <h3>更新镜像中预装的预编译组件</h3>
         <p>
-          Firefox、MiMo-Code、Java、Go、Rust 与 Node.js 已预装在镜像中。
+          Firefox、MiMo-Code、Java 与 Node.js 已预装在镜像中。
           通过内置脚本更新它们——自己运行,或让内置的 MiCode 执行(需要 root 权限):
         </p>
         <pre><code>read /opt/skills/install-prebuilts.sh carefully, and then
-execute sudo /opt/skills/install-prebuilts.sh to update Firefox / MiMo-Code / Java / Go / Rust / Node.js</code></pre>
+execute sudo /opt/skills/install-prebuilts.sh to update Firefox / MiMo-Code / Java / Node.js</code></pre>
 
         <h3>安装镜像中未包含的预编译组件</h3>
         <p>
-          LibreOffice 与 Vulkan SDK 未预装在镜像中。
-          通过同一脚本安装(需要 root 权限):
+          Go、Rust、LibreOffice、Vulkan SDK 与 Google Chrome 未预装在镜像中
+          (Google Chrome 依 Google 政策不能随镜像捆绑)。
+          可通过同一脚本或 Kan-Agent 按需安装(需要 root 权限):
         </p>
         <pre><code>read /opt/skills/install-prebuilts.sh carefully, and then
-execute sudo /opt/skills/install-prebuilts.sh to install LibreOffice / Vulkan SDK</code></pre>
+execute sudo /opt/skills/install-prebuilts.sh to install Go / Rust / LibreOffice / Vulkan SDK / Google Chrome</code></pre>
 
       </div>
     </div>
