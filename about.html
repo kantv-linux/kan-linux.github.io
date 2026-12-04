@@ -69,6 +69,7 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
           <li><a href="#philosophy">Philosophy</a></li>
           <li><a href="#principles">Design principles</a></li>
           <li><a href="#omarchy">Differences and connections with Omarchy-Linux</a></li>
+          <li><a href="#installer-comparison">Installer comparison: "SU7 Ultra" vs "F1"</a></li>
           <li><a href="#oss">Our contributions to the open-source community</a></li>
           <li><a href="#credits">Acknowledgements</a></li>
         </ul>
@@ -200,6 +201,96 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
             In short, Kan-Desktop-Shell(KDS) is based on Omarchy desktop shell, but Kan-Linux is another Linux desktop distro.
           </li>
         </ul>
+
+        <h3 id="installer-comparison">Installer comparison: Kan-Linux "SU7 Ultra" vs Omarchy-Linux "F1"</h3>
+        <p>
+          Both projects ship a full-screen TUI installer, but the underlying
+          mechanisms differ fundamentally.
+        </p>
+
+        <p><strong>Kan-Linux — "SU7 Ultra" per-file extraction</strong>.</p>
+        <ul>
+          <li>
+            <strong>How it works:</strong> the squashfs payload (xz, ~1.7 GiB
+            compressed, ~5.5 GiB / ~84k inodes extracted) is unpacked file by
+            file (create / write / chmod / chown / utime) on top of xz
+            decompression at roughly 195 MB/s — the cost model is
+            <strong>O(file count)</strong>.
+          </li>
+          <li>
+            <strong>Advantages:</strong> the ISO stays compact (~2 GiB, roughly
+            a third of Omarchy-Linux's), so there is less to download and far less to
+            read from slow media — on a cheap USB stick (8–11 MB/s sustained)
+            installing Kan-Linux is about <strong>3× faster</strong> than
+            installing Omarchy-Linux from the same stick. Per-file extraction also
+            keeps the full install-mode surface: whole-disk format,
+            partition-select install (other partitions' data survives), and
+            <strong class="hl">overwrite install</strong> — refresh the system while
+            preserving <code>/home</code> and self-hosting workspaces, which is
+            how upgrades are done.
+          </li>
+          <li>
+            <strong>Disadvantages:</strong> per-file metadata work is slower on
+            fast media than raw block writing — a QEMU install takes ~30 s for
+            the current image (T ≈ 2 s + P/195 MB/s), and 3–4 minutes on real
+            hardware behind a slow USB stick. There is no "installs in 10
+            seconds" demo.
+          </li>
+          <li>
+            <strong>Safety contract:</strong> overwrite mode requires explicit
+            selection plus a second confirmation; the summary screen names the
+            real target disk and the exact device paths; obviously impossible
+            partition picks are refused at selection time. An installer bug can
+            irreversibly destroy user data, so the wizard is designed around
+            that risk.
+          </li>
+        </ul>
+
+        <p><strong>Omarchy-Linux — "F1" block-image direct write</strong>.</p>
+        <ul>
+          <li>
+            <strong>How it works:</strong> at build time ~900 packages are
+            pacstrapped into a btrfs image (compress-force=zstd:15), trimmed and
+            shrunk, then stored as a <em>single file</em> inside squashfs (zstd
+            level 19) with a per-block XXH64 seal. At install time an N-thread
+            writer reads the block-size table from the squashfs inode (without
+            mounting), decodes each block with libzstd and
+            <code>O_DIRECT</code>-writes it straight to the target partition,
+            skipping all-zero blocks; the filesystem fsid is then changed, the
+            volume is stretched to fill the disk, and a small per-machine
+            pacstrap (audio firmware, Tailscale, …) runs from an offline pacman
+            mirror on the ISO. A plain <code>dd</code> path is the fallback.
+            The cost model is <strong>O(bytes)</strong>.
+          </li>
+          <li>
+            <strong>Advantages:</strong> very fast on fast NVMe media — the
+            ~10 s install figure shown in Omarchy-Linux demos (measured on a top-end
+            AMD desktop); per-block checksums catch corruption; the install path
+            itself is small and simple.
+          </li>
+          <li>
+            <strong>Disadvantages:</strong> the ISO is ~6 GiB (roughly 3×
+            Kan-Linux), so slow media must read far more data (the same cheap
+            USB stick needs ~9–13 minutes for Omarchy-Linux's root image). The 10 s
+            figure is a best case — Omarchy-Linux's own README says "up to 5 minutes
+            on an older computer". Most importantly, whole-partition block
+            writing <strong class="hl">cannot offer overwrite install</strong>: every
+            install wipes the target partition, so <code>/home</code>
+            preservation and self-hosting workspace semantics are unavailable,
+            and there is no per-tree post-processing — whatever was baked at
+            build time is exactly what lands on disk.
+          </li>
+        </ul>
+
+        <p>
+          <strong>Trade-off summary.</strong> The 10 s vs 30 s gap in QEMU is
+          almost entirely the O(bytes) vs O(file count) cost models. The winner
+          flips with the medium: slow media favours a small compressed image
+          (less to read), fast media favours block-image direct write. Kan-Linux
+          deliberately does not adopt the block-image route — it would trade a
+          ~6 GiB ISO and the overwrite-install semantics for raw speed, and
+          "installs fast" is not a selling point this project markets.
+        </p>
 
         <h2 id="omarchy">Differences with Rocky-Linux</h2>
         <ul>
