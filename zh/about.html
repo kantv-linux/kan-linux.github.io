@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于 Kan-Linux —— 勘(Kan)的哲学、设计原则、路线图、如何参与贡献,以及我们对开源社区的贡献。">
+  <meta name="theme-color" content="#f4efe6">
+  <title>关于 — Kan-Linux</title>
+  <link rel="alternate" hreflang="en" href="https://kan-linux.org/about.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kan-linux.org/zh/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://kan-linux.org/about.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;520;640&family=Outfit:wght@500;640;720&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Kan-Linux 首页">
+      <img class="brand-mark" src="../assets/kanlinux-mark.png" alt="">
+      <span>Kan-Linux</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="docs.html">文档</a></li>
+      <li><a href="about.html" aria-current="page">关于</a></li>
+      <li><a href="../about.html" hreflang="en">English</a></li>
+      <li><a href="https://github.com/kan-linux/kan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>关于 Kan-Linux</h1>
+
+      Kan-Linux 项目旨在打造一个极简、安全、现代的纯 Wayland 桌面操作系统,
+      让用户自主选择安装方式:官方预编译二进制、源码编译,或通过
+      <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a>
+      安装。系统自带一套精选的开发工具链(GCC、LLVM、Java、Perl、Python、Go、Rust、Node.js)、
+      Firefox、Wireshark、VLC、GIMP、精选终端、精选文件管理器、精选编码 Agent、精选截图工具、
+      各类 CLI 工具,以及精简的桌面 shell(目前是
+      <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">深度定制的 Omarchy 桌面 shell</a>
+      )。它是一个不捆绑办公套件的精简操作系统。理由是:每位用户对装什么软件有自己的偏好,
+      同时我们遵循"约定优于配置"的哲学。
+
+<p>
+<br>
+对开发者而言,Kan-Linux 可以作为真机上简洁、安全的桌面操作系统。
+</p>
+
+<p>
+对 AI 研究者而言,Kan-Linux 可以作为真机上的良好试验平台。
+</p>
+
+        <p>
+          <br>
+          简而言之,Kan-Linux 的主要目标是打造一个简洁、安全、Agent 优先的
+          边缘 Linux 发行版——覆盖本地与云端。<strong>无遥测、不回连、无广告</strong>,
+          100% 免费用于个人、机构与商业用途。
+        </p>
+
+    </div>
+  </section>
+
+  <div class="prose">
+    <div class="wrap docs-layout">
+      <nav class="toc" aria-label="本页目录">
+        <ul>
+          <li><a href="#philosophy">哲学</a></li>
+          <li><a href="#principles">设计原则</a></li>
+          <li><a href="#omarchy">与 Omarchy-Linux 的差异与联系</a></li>
+          <li><a href="#installer-comparison">安装程序对比:"SU7 Ultra" 与 "F1"</a></li>
+          <li><a href="#oss">我们对开源社区的贡献</a></li>
+          <li><a href="#credits">致谢</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <!-- ============================================================ -->
+        <h2 id="philosophy">哲学</h2>
+        <p>
+          <strong>Kan-Linux</strong>(或 KanLinux)是一个<strong>简洁</strong>、
+          <strong>安全</strong>、<strong>Agent 优先</strong>的 Linux 发行版。
+          <strong>Kan(勘)</strong>之名取自
+          <a href="https://en.wikipedia.org/wiki/Wang_Yangming" target="_blank" rel="noopener">王阳明</a>
+          的《传习录》,代表着破除技术遮蔽、回归系统本源之简的哲学。
+        </p>
+
+
+        <!-- ============================================================ -->
+        <h2 id="principles">设计原则</h2>
+
+        <h3>简洁</h3>
+        <p>
+          消除过度复杂的封装层与过度工程,遵循
+          <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">ggml/llama.cpp</a>
+          的核心理念。
+          <strong>Kan-Linux 不依赖任何现有 Linux 发行版。</strong>
+        </p>
+        <ul>
+            <li>保持 LiveISO 紧凑(<strong>ubuntu-26.04-desktop-amd64.iso ~6.1 GiB</strong>, pop-os_24.04_amd64_generic_27.iso ~3.3 GiB, <strong>cachyos-desktop-linux-260809.iso ~3.0 GiB</strong>, omarchy-4.0.6.iso ~6.3 GiB, <strong>omarchy-4.5.0-x86.iso ~ 6.1 GiB</strong>, deepin-desktop-community-25.2.0-amd64.iso ~6.5 GiB, <strong>kan-linux-0.3.2-x86_64.iso ~ 1.9 GiB, kan-linux-v0.3.3-x86_64.iso ~ 2.0 GiB</strong>),同时支持丰富的现代桌面特性。</li>
+          <li>
+            完整自举流水线只覆盖操作系统基础系统。
+            重型桌面应用(Chromium、办公套件……)在完全自举的 Kan-Linux 实例之上
+            单独构建,作为可选产物分发——类似于官方固定版本的 Firefox tar.gz / tar.xz 发布。
+          </li>
+          <li>
+            <strong>不引入 GNOME 或 KDE 桌面技术栈。</strong>尽管 GTK 与 Qt 是成熟的工具包,
+            Kan-Linux 仍从零构建精简、极简的桌面环境。应用可插拔,没有强制的全局元数据、
+            内省子系统,或复杂的隐藏运行时契约。
+          </li>
+        </ul>
+
+        <h3>单一代码仓库</h3>
+        <p>
+          借鉴众多现有 Linux 发行版以及高度复杂的
+          <a href="https://www.yoctoproject.org/" target="_blank" rel="noopener">Yocto 项目</a>
+          的经验教训,Kan-Linux 采用 AOSP 风格的单一代码仓库架构。全部源码
+          集中在一个仓库中,以简化开发、构建与维护。
+        </p>
+
+        <h3>安全</h3>
+        <p>
+          我们的目标不是打造一个无法攻破的系统,而是缩减可信计算基(TCB)与攻击面,
+          同时最大化 SBOM 的清晰度与供应链安全。
+        </p>
+        <ul>
+            <li>针对<strong>单用户桌面工作流</strong>优化,以减小攻击面(受 AOSP 理念启发)。</li>
+          <li>
+            <strong>源码构建</strong>——基础系统及其组件均由源码编译,
+            仅有少量明确的例外清单:Go、Rust、Firefox、Vulkan SDK 等预编译产物
+            以及用户自行安装的软件。这最大化了 SBOM 的透明度与供应链可审计性。
+          </li>
+          <li><strong>有意排除 SELinux,以保持最小 TCB。</strong></li>
+          <li>
+            <strong>AI 原生安全审计流水线</strong>——Kan-Linux 将 LLM 驱动的
+            源码级安全审计(GLM-5.3 及其他高能力模型)作为编译前的强制关卡,
+            与人工审查互补。安全验证从二进制的事后扫描前移到源码准入审查。
+          </li>
+          <li> Kan-Linux <strong>默认以零外部网络活动启动</strong>。没有静默更新检查、没有遥测、不回连。只有你主动指示时 Kan-Linux 才会联网。<strong>可用自带的 Wireshark 亲自验证</strong>。更高级的加固已在规划中。</li>
+          <li>100% 完全自举;100% 可重现构建。</li>
+        </ul>
+
+        <h3>Agent 优先</h3>
+        <ul>
+
+          <li>
+              <strong>不包含传统包管理器(如 apt、dnf、pacman……)</strong>。
+              Kan-Agent 是原生的系统组件管理器,Flatpak 作为补充的应用分发渠道(自 v0.3.4 起)。
+            <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">AI Agent 是 Kan-Linux 的核心组件</a>:
+            它们自主编译、部署、安装组件,执行系统健康检查,
+            并解决问题。
+          </li>
+
+          <li>
+            <strong>llama.cpp 优先</strong>——提供原生集成的 llama.cpp 边缘推理引擎,
+            用于本地 AI 部署。
+          </li>
+          <li>
+            在 Agent 优先的自动化与朴素、人类可读的
+            界面和工作流之间保持平衡。
+          </li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <h2 id="omarchy">与 Omarchy-Linux 的差异与联系</h2>
+        <ul>
+          <li>
+            Omarchy-Linux 面向终端用户,提供开箱即用的完整桌面系统,
+            <strong>视觉打磨是其核心目标之一</strong>。
+            <strong>Kan-Linux 为程序员与 AI 研究者打造</strong>,提供
+            中立、现代、纯 Wayland 的 Linux 发行版。聚焦
+            <strong>可控性</strong>、<strong>可审计性</strong>(操作系统内部无黑盒)、
+            <strong>模块化与可重现构建</strong>——视觉打磨不是本项目的目标。
+          </li>
+          <li>
+            Kan-Linux 从
+            <a href="https://github.com/kan-linux/omarchy" target="_blank" rel="noopener">Omarchy 桌面 shell</a>
+            汲取灵感,并将其集成为我们早期可选的默认桌面 shell。我们把这个
+            品味出众的 shell 移植过来,作为上层 UI 示例来展示 Kan-Linux 平台的能力。
+            即使未来因不可预期的原因移除或禁用 Omarchy 桌面 shell,整个系统与图形
+            基础设施仍可完整、独立地运行。
+          </li>
+          <li>
+            Omarchy-Linux 基于上游 Arch Linux 发行版,而 <strong>Kan-Linux
+            完全从零构建</strong>,<strong>不依赖任何上游 Linux 发行版</strong>。
+          </li>
+          <li>
+            Kan-Linux 提供与 Omarchy 相当的桌面 UI 与按键绑定,并为程序员
+            与 AI Agent 配备强大的开发环境。
+          </li>
+          <li>
+            简言之,Kan-Desktop-Shell(KDS)基于 Omarchy 桌面 shell,但 Kan-Linux 是另一个 Linux 桌面发行版。
+          </li>
+        </ul>
+
+        <h3 id="installer-comparison">安装程序对比:Kan-Linux "SU7 Ultra" 与 Omarchy-Linux "F1"</h3>
+        <p>
+          两个项目都提供全屏 TUI 安装程序,但底层机制有根本差异。
+        </p>
+
+        <p><strong>Kan-Linux — "SU7 Ultra" 逐文件解包</strong>.</p>
+        <ul>
+          <li>
+            <strong>工作原理:</strong>squashfs 载荷(xz 压缩,约 1.7 GiB,
+            解压后约 5.5 GiB / 约 8.4 万个 inode)逐文件解包
+            (create / write / chmod / chown / utime),叠加约 195 MB/s 的
+            xz 解压——成本模型是 <strong>O(文件数)</strong>。
+          </li>
+          <li>
+            <strong>优点:</strong>ISO 保持紧凑(约 2 GiB,约为
+            Omarchy-Linux 的三分之一),下载量更小、慢速介质上要读的数据也
+            少得多——在廉价 U 盘(持续 8–11 MB/s)上,安装 Kan-Linux 比用
+            同一根 U 盘安装 Omarchy-Linux 快约 <strong>3 倍</strong>。逐文件解包还
+            保留了完整的安装模式:整盘格式化、选择分区安装(其他分区数据
+            不受影响),以及<strong class="hl">覆盖安装</strong>——刷新系统的同时
+            保留 <code>/home</code> 与自举工作区,升级正是通过这种方式完成。
+          </li>
+          <li>
+            <strong>缺点:</strong>在快速介质上,逐文件元数据操作慢于
+            裸块写入——当前镜像在 QEMU 中安装约需 30 秒
+            (T ≈ 2 秒 + P/195 MB/s),真机接慢速 U 盘则需 3–4 分钟。
+            没有"10 秒装完"的演示。
+          </li>
+          <li>
+            <strong>安全约定:</strong>覆盖安装需要显式选择并二次确认;
+            摘要页会指明真实目标磁盘与确切设备路径;明显不可能的分区选择
+            会在选择时被拒绝。安装程序一旦有 bug 就可能不可逆地毁掉用户数据,
+            因此整个向导围绕这一风险设计。
+          </li>
+        </ul>
+
+        <p><strong>Omarchy-Linux — "F1" 块镜像直写</strong>.</p>
+        <ul>
+          <li>
+            <strong>工作原理:</strong>构建时将约 900 个软件包 pacstrap 进
+            btrfs 镜像(compress-force=zstd:15),裁剪压缩后,以<em>单个文件</em>
+            形式存入 squashfs(zstd level 19),并为每块附加 XXH64 校验封印。
+            安装时,N 线程写入器从 squashfs inode 读取块大小表(无需挂载),
+            用 libzstd 解码各块后以 <code>O_DIRECT</code> 直写目标分区,
+            跳过全零块;随后更换文件系统 fsid、把卷拉伸至填满磁盘,再从 ISO 上的
+            离线 pacman 镜像执行少量按机器定制的 pacstrap(音频固件、Tailscale……)。
+            降级路径是普通的 <code>dd</code>。成本模型是 <strong>O(字节数)</strong>。
+          </li>
+          <li>
+            <strong>优点:</strong>在快速 NVMe 介质上极快——
+            Omarchy-Linux 演示中的约 10 秒安装(在顶级
+            AMD 台式机上测得);逐块校验和可发现损坏;安装路径本身小巧简单。
+          </li>
+          <li>
+            <strong>缺点:</strong>ISO 约 6 GiB(约为
+            Kan-Linux 的 3 倍),慢速介质要读的数据多得多(同一根廉价
+            U 盘装 Omarchy-Linux 的根镜像需约 9–13 分钟)。10 秒
+            是最好的情况——Omarchy-Linux 自己的 README 写着"在老旧电脑上最长 5
+            分钟"。更重要的是,整分区块写入
+            <strong class="hl">无法提供覆盖安装</strong>:每次
+            安装都会抹掉目标分区,所以 <code>/home</code>
+            保留与自举工作区语义无从谈起,也没有按树后处理——构建时
+            烤进去什么,磁盘上就是什么。
+          </li>
+        </ul>
+
+        <p>
+          <strong>取舍总结。</strong>QEMU 中 10 秒与 30 秒的差距
+          几乎全部来自 O(字节数)与 O(文件数)两种成本模型。
+          胜负随介质翻转:慢速介质有利于小压缩镜像
+          (读得少),快速介质有利于块镜像直写。Kan-Linux
+          有意不走块镜像路线——那将用约 6 GiB 的 ISO 和覆盖安装语义换纯粹的速度,而
+          "装得快"并不是本项目宣传的卖点。
+        </p>
+
+        <h2 id="rocky">与 Rocky-Linux 的差异</h2>
+        <ul>
+          <li>
+            Rocky-Linux 是企业级操作系统,而 Kan-Linux 是桌面操作系统。
+          </li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <h2 id="oss">我们对 Linux 社区的贡献</h2>
+        <ul class="tag-list">
+          <li><a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a> — 真正 Agent 优先(完全离线)的 Linux 发行版内置组件,旨在取代传统 Linux 发行版上的包管理器<li>
+          <li><a href="https://github.com/kan-linux/kan-desktop-shell" target="_blank" rel="noopener">Kan-Desktop-Shell(KDS)</a> — Kan-Linux 中的桌面 shell</li>
+          <li><a href="https://github.com/kan-linux/fcitx5" target="_blank" rel="noopener">fcitx5</a> — 中文输入法</li>
+          <li><a href="https://github.com/kan-linux/ggml-hexagon" target="_blank" rel="noopener">ggml-hexagon</a> — 定制版 llama.cpp</li>
+          <li><a href="https://github.com/hyprwm/.github/discussions/116" target="_blank" rel="noopener">Hyprland</a> — Wayland 合成器</li>
+          <li><a href="https://github.com/quickshell-mirror/quickshell/pull/1261" target="_blank" rel="noopener">Quickshell</a></li>
+          <li><a href="https://github.com/lgse/strata/pull/2072" target="_blank" rel="noopener">strata</a> — 文件管理器</li>
+          <li><a href="https://github.com/manateelazycat/omarchy-screenshot/pull/12" target="_blank" rel="noopener">screenshot</a> — 精选截图工具</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <h2 id="credits">致谢</h2>
+        <ul>
+          <li>
+            受 Omarchy(<strong>"约定优于配置"</strong>)与
+            <a href="https://github.com/omacom/omarchy" target="_blank" rel="noopener">Omarchy 桌面 shell</a>
+            启发。
+          </li>
+          <li>受 <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> 启发。</li>
+          <li>
+            感谢整个 Linux 社区——Red Hat(RHEL/Fedora/QEMU)、SPI(Debian)、
+            Linux 基金会、Linaro、Canonical(Ubuntu)、System76(Pop!_OS)、
+            统信(Deepin/UOS)以及众多其他贡献者。
+          </li>
+          <li>
+            感谢整个本地 AI 社区。
+          </li>
+          <li>
+            Kan Linux 项目向 Linux 社区付出的辛勤努力致敬并致以谢意。
+            我们感恩成为 Linux 社区的一份子,并提供这个现代的桌面 Linux 操作系统。
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2025-Present Kan-Linux · <a href="https://kan-linux.org">kan-linux.org</a></span>
+      <span>
+        本项目可能包含属于第三方的商标或标识。
+        任何第三方商标的使用受其各自政策约束。
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

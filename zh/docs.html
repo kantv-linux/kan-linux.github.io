@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kan-Linux 文档——键盘快捷键与组件更新。">
+  <meta name="theme-color" content="#f4efe6">
+  <title>文档 — Kan-Linux</title>
+  <link rel="alternate" hreflang="en" href="https://kan-linux.org/docs.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kan-linux.org/zh/docs.html">
+  <link rel="alternate" hreflang="x-default" href="https://kan-linux.org/docs.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;520;640&family=Outfit:wght@500;640;720&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Kan-Linux 首页">
+      <img class="brand-mark" src="../assets/kanlinux-mark.png" alt="">
+      <span>Kan-Linux</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="docs.html" aria-current="page">文档</a></li>
+      <li><a href="about.html">关于</a></li>
+      <li><a href="../docs.html" hreflang="en">English</a></li>
+      <li><a href="https://github.com/kan-linux/kan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>文档</h1>
+      <p class="lead">
+        Kan-Linux 日常使用指南——桌面快捷键与组件更新。
+      </p>
+    </div>
+  </section>
+
+  <div class="prose">
+    <div class="wrap docs-layout">
+      <nav class="toc" aria-label="本页目录">
+        <ul>
+          <li><a href="download-and-install.html">下载与安装</a></li>
+          <li><a href="#shortcuts">桌面模式键盘快捷键</a></li>
+          <li><a href="#components">更新与安装组件</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <!-- ============================================================ -->
+        <h2 id="shortcuts">桌面模式键盘快捷键</h2>
+        <p>大部分按键绑定与 Omarchy Linux 一致。</p>
+
+        <table class="kbd-table">
+          <thead>
+            <tr><th>快捷键</th><th>功能</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Super</kbd> + <kbd>Return</kbd></td><td>启动终端</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Return</kbd></td><td>启动 Firefox(支持在线视频播放)</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td><td>启动 Strata(精选文件管理器)</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Escape</kbd></td><td>系统菜单</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>K</kbd></td><td>按键绑定对话框</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>T</kbd></td><td>切换窗口平铺/浮动</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>锁定桌面 shell</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td><td>最大化窗口</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd></td><td>切换顶部工具栏显示</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>A</kbd></td><td>截图(精选工具——感谢 <a href="https://github.com/manateelazycat" target="_blank" rel="noopener">lazycat</a>)</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Space</kbd></td><td>切换中/英文输入(默认英文)</td></tr>
+          </tbody>
+        </table>
+
+        <!-- ============================================================ -->
+        <h2 id="components">更新与安装组件</h2>
+        <p>
+          Kan-Linux 没有传统包管理器。组件通过内置脚本按需更新与安装——
+          你可以自己运行,也可以让内置的 MiCode 执行。这就是 Agent 优先的方式。
+          <a href="https://github.com/kan-linux/kan-agent" target="_blank" rel="noopener">Kan-Agent</a>
+          正在开发中。
+        </p>
+
+        <h3>更新镜像中预装的预编译组件</h3>
+        <p>
+          Firefox、MiMo-Code、Java、Go、Rust 与 Node.js 已预装在镜像中。
+          通过内置脚本更新它们——自己运行,或让内置的 MiCode 执行(需要 root 权限):
+        </p>
+        <pre><code>read /opt/skills/install-prebuilts.sh carefully, and then
+execute sudo /opt/skills/install-prebuilts.sh to update Firefox / MiMo-Code / Java / Go / Rust / Node.js</code></pre>
+
+        <h3>安装镜像中未包含的预编译组件</h3>
+        <p>
+          LibreOffice 与 Vulkan SDK 未预装在镜像中。
+          通过同一脚本安装(需要 root 权限):
+        </p>
+        <pre><code>read /opt/skills/install-prebuilts.sh carefully, and then
+execute sudo /opt/skills/install-prebuilts.sh to install LibreOffice / Vulkan SDK</code></pre>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2025-Present Kan-Linux · <a href="https://kan-linux.org">kan-linux.org</a></span>
+      <span>
+        本项目可能包含属于第三方的商标或标识。
+        任何第三方商标的使用受其各自政策约束。
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

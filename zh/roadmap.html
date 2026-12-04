@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kan-Linux 路线图——从 QEMU 中的 PoC 到完全自举,再到 Agent 优先阶段。">
+  <meta name="theme-color" content="#f4efe6">
+  <title>路线图 — Kan-Linux</title>
+  <link rel="alternate" hreflang="en" href="https://kan-linux.org/roadmap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kan-linux.org/zh/roadmap.html">
+  <link rel="alternate" hreflang="x-default" href="https://kan-linux.org/roadmap.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;520;640&family=Outfit:wght@500;640;720&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Kan-Linux 首页">
+      <img class="brand-mark" src="../assets/kanlinux-mark.png" alt="">
+      <span>Kan-Linux</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="docs.html">文档</a></li>
+      <li><a href="about.html">关于</a></li>
+      <li><a href="../roadmap.html" hreflang="en">English</a></li>
+      <li><a href="https://github.com/kan-linux/kan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>路线图</h1>
+      <p class="lead">
+        从 QEMU 中的 PoC,到真实 x86-64 机器上的完全自举,
+        再到 Agent 优先阶段——Kan-Linux 的前进方向。
+      </p>
+    </div>
+  </section>
+
+  <div class="prose">
+    <div class="wrap-narrow">
+      <ul class="roadmap">
+        <li class="done">
+          <span class="stage">阶段 1 — PoC 验证(2019.5.28–2026.10.5 · 2019 年 5 月 28 日项目初创,2026 年 9 月项目重启)</span>
+          <span class="desc">通过 QEMU 虚拟机完成 Kan-Linux 的 <a href="https://github.com/kan-linux/kan/releases/tag/v0.2.6" target="_blank" rel="noopener">PoC 验证</a>。</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 2.1 — 桌面 shell</span>
+          <span class="desc">为 QEMU 虚拟机环境集成初步的、功能受限的<a href="https://github.com/kan-linux/omarchy/tree/kan" target="_blank" rel="noopener">定制 Omarchy 桌面 shell</a>与登录 greeter。</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 2.2 — 安装程序</span>
+          <span class="desc">在 QEMU 虚拟机中启用并验证 Kan-Linux 安装程序。</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 2.3 — 稳定化(虚拟机)</span>
+          <span class="desc">在 QEMU 虚拟机中打磨并稳定。</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 2.4 — 真实硬件</span>
+          <span class="desc">启用并验证 Kan-Linux 对物理 x86_64 台式机/笔记本的启动与运行时支持。</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 2.5 — 桌面原生 AI Agent</span>
+          <span class="desc">在物理 x86_64 硬件上的 Kan-Linux 中集成桌面原生 AI Agent。</span>
+        </li>
+        <li class="done">
+          <span class="stage">里程碑 — 完全自举</span>
+          <span class="desc">Kan-Linux 于 2026 年 11 月 9 日 15:20(UTC+0800)首次实现完全自举。此后 Kan-Linux 的所有开发、构建与迭代都在 <strong>Kan-Linux 自身内部</strong>进行。</span>
+        </li>
+        <li class="in-progress">
+          <span class="stage">阶段 2.6 — 打磨与稳定 <span class="badge-progress">进行中</span></span>
+          <span class="desc">面向物理 x86_64 台式机/笔记本打磨与稳定。</span>
+        </li>
+        <li>
+          <span class="stage">阶段 3 — Agent 优先</span>
+        </li>
+        <li class="done">
+          <span class="stage">阶段 3.1 — HLD(高层设计)</span>
+        </li>
+        <li class="in-progress">
+          <span class="stage">阶段 3.2 — llama.cpp + 基于 Agent 的其他组件构建系统 <span class="badge-progress">进行中</span></span>
+        </li>
+        <li>
+          <span class="stage">阶段 3.3 — PoC</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2025-Present Kan-Linux · <a href="https://kan-linux.org">kan-linux.org</a></span>
+      <span>
+        本项目可能包含属于第三方的商标或标识。
+        任何第三方商标的使用受其各自政策约束。
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
