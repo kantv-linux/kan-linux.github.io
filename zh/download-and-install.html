@@ -63,20 +63,20 @@
         <h2 id="verify">下载与完整性校验</h2>
         <p>
           从 GitHub 发布页下载 LiveISO 及其 SHA256 校验和。
-          以下命令以 v0.3.5 为例。
+          以下命令以 v0.3.6 为例。
         </p>
 
-        <pre><code>wget https://github.com/kan-linux/kan/releases/download/v0.3.5/kan-linux-0.3.5-x86_64.iso
-wget https://github.com/kan-linux/kan/releases/download/v0.3.5/kan-linux-0.3.5-x86_64.iso.sha256</code></pre>
+        <pre><code>wget https://github.com/kan-linux/kan/releases/download/v0.3.6/kan-linux-0.3.6-x86_64.iso
+wget https://github.com/kan-linux/kan/releases/download/v0.3.6/kan-linux-0.3.6-x86_64.iso.sha256</code></pre>
 
         <p>用 SHA256 校验和验证下载的镜像:</p>
 
-        <pre><code>sha256sum -c kan-linux-0.3.5-x86_64.iso.sha256</code></pre>
+        <pre><code>sha256sum -c kan-linux-0.3.6-x86_64.iso.sha256</code></pre>
 
         <p>如果输出显示 <code>OK</code>,说明文件完好:</p>
 
-        <pre><code>$ sha256sum -c kan-linux-0.3.5-x86_64.iso.sha256
-kan-linux-0.3.5-x86_64.iso: OK</code></pre>
+        <pre><code>$ sha256sum -c kan-linux-0.3.6-x86_64.iso.sha256
+kan-linux-0.3.6-x86_64.iso: OK</code></pre>
 
         <!-- ============================================================ -->
         <h2 id="vm">在虚拟机中运行 LiveISO</h2>
@@ -89,9 +89,9 @@ kan-linux-0.3.5-x86_64.iso: OK</code></pre>
         <h3>启动 LiveISO</h3>
 
         <pre><code>qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 2 \
-  -cdrom kan-linux-0.3.5-x86_64.iso \
+  -cdrom kan-linux-0.3.6-x86_64.iso \
   -device virtio-vga,xres=1920,yres=1080 -display gtk \
-  -smbios type=1,manufacturer="kan-linux",product="kan-linux 0.3.5",version="0.3.5" \
+  -smbios type=1,manufacturer="kan-linux",product="kan-linux 0.3.6",version="0.3.6" \
   -usb -device usb-tablet \
   -audiodev pa,id=audio0,out.buffer-length=100000,in.buffer-length=100000,timer-period=1000 \
   -device intel-hda -device hda-duplex,audiodev=audio0 \
@@ -107,9 +107,9 @@ kan-linux-0.3.5-x86_64.iso: OK</code></pre>
         <h3>2. 挂载虚拟磁盘启动 LiveISO</h3>
         <pre><code>qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 2 \
   -drive file=kanlinux.qcow2,format=qcow2,if=virtio \
-  -cdrom kan-linux-0.3.5-x86_64.iso -boot d \
+  -cdrom kan-linux-0.3.6-x86_64.iso -boot d \
   -device virtio-vga-gl,xres=1920,yres=1080 -display gtk,gl=on \
-  -smbios type=1,manufacturer=Kan-Linux,product=Kan-Linux 0.3.5,version=0.3.5 \
+  -smbios type=1,manufacturer=Kan-Linux,product=Kan-Linux 0.3.6,version=0.3.6 \
   -usb -device usb-tablet \
   -audiodev pa,id=audio0,out.buffer-length=100000,in.buffer-length=100000,timer-period=1000 \
   -device intel-hda -device hda-duplex,audiodev=audio0 \
@@ -149,7 +149,7 @@ kan-linux-0.3.5-x86_64.iso: OK</code></pre>
         <pre><code>qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 2 \
   -drive file=kanlinux.qcow2,format=qcow2,if=virtio \
   -device virtio-vga-gl,xres=1920,yres=1080 -display gtk,gl=on \
-  -smbios type=1,manufacturer=Kan-Linux,product=Kan-Linux 0.3.5,version=0.3.5 \
+  -smbios type=1,manufacturer=Kan-Linux,product=Kan-Linux 0.3.6,version=0.3.6 \
   -usb -device usb-tablet \
   -audiodev pa,id=audio0,out.buffer-length=100000,in.buffer-length=100000,timer-period=1000 \
   -device intel-hda -device hda-duplex,audiodev=audio0 \
@@ -171,7 +171,7 @@ kan-linux-0.3.5-x86_64.iso: OK</code></pre>
         <pre><code># 先用 lsblk 确认 U 盘设备路径是 /dev/sdb(注意!)
 lsblk
 
-sudo dd if=kan-linux-0.3.5-x86_64.iso of=/dev/sdb bs=4M status=progress conv=fsync</code></pre>
+sudo dd if=kan-linux-0.3.6-x86_64.iso of=/dev/sdb bs=4M status=progress conv=fsync</code></pre>
 
         <h3>2. 配置 BIOS 设置</h3>
         <p>
