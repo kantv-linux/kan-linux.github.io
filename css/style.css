@@ -758,6 +758,14 @@ hr {
 
 .prose .hl { color: var(--accent-deep); }
 
+.prose .badge-link img {
+  display: inline-block;
+  height: 44px;
+  width: auto;
+  vertical-align: middle;
+  margin-top: 0.45rem;
+}
+
 /* TOC sidebar */
 .docs-layout {
   display: grid;
