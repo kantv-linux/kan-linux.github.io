@@ -156,13 +156,13 @@
         <ul>
             <li>针对<strong>单用户桌面工作流</strong>优化,以减小攻击面(受 AOSP 理念启发)。</li>
           <li>
-            <strong>源码构建</strong>——基础系统及其组件均由源码编译,
+            <strong>源码构建</strong> --- 基础系统及其组件均由源码编译,
             仅有少量明确的例外清单:Firefox 等预编译产物,以及用户自行安装的软件
             (Go、Rust、Vulkan SDK……)。这最大化了 SBOM 的透明度与供应链可审计性。
           </li>
           <li><strong>有意排除 SELinux,以保持最小 TCB。</strong></li>
           <li>
-            <strong>AI 原生安全审计流水线</strong>——Kan-Linux 将 LLM 驱动的
+            <strong>AI 原生安全审计流水线</strong> --- Kan-Linux 将 LLM 驱动的
             源码级安全审计(GLM-5.3 及其他高能力模型)作为编译前的强制关卡,
             与人工审查互补。安全验证从二进制的事后扫描前移到源码准入审查。
           </li>
