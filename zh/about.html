@@ -145,7 +145,7 @@
           借鉴众多现有 Linux 发行版以及高度复杂的
           <a href="https://www.yoctoproject.org/" target="_blank" rel="noopener">Yocto 项目</a>
           的经验教训,Kan-Linux 采用 AOSP 风格的单一代码仓库架构。全部源码
-          集中在一个仓库中,以简化开发、构建与维护。
+          集中在一个仓库中,以简化开发、构建与维护。100% 完全自举;100% 可重现构建。
         </p>
 
         <h3>安全</h3>
@@ -166,8 +166,9 @@
             源码级安全审计(GLM-5.3 及其他高能力模型)作为编译前的强制关卡,
             与人工审查互补。安全验证从二进制的事后扫描前移到源码准入审查。
           </li>
-          <li> Kan-Linux <strong>默认以零外部网络活动启动</strong>。没有静默更新检查、没有遥测、不回连。只有你主动指示时 Kan-Linux 才会联网。<strong>可用自带的 Wireshark 亲自验证</strong>。更高级的安全加固已在规划中。</li>
-          <li>100% 完全自举;100% 可重现构建。</li>
+          <li> Kan-Linux <strong>默认以零外部网络活动启动</strong>。没有静默更新检查、没有遥测、不回连。只有你主动指示时 Kan-Linux 才会联网。<strong>可用自带的 Wireshark 亲自验证</strong>。更高级的安全加固已在规划中。
+          </li>
+
         </ul>
 
         <h3>智能体优先</h3>
