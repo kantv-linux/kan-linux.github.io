@@ -158,19 +158,22 @@ For AI researchers, Kan-Linux can serve as a good testbed on real hardware.
         <ul>
             <li>Optimized for <strong>single-user desktop workflows</strong> to reduce attack surface(inspired by ideas in AOSP).</li>
           <li>
-            <strong>Source-built</strong> — the base OS and its components are compiled from
+            <strong>Source-built</strong> --- the base OS and its components are compiled from
             source, with a small explicit exception list: prebuilt artifacts such as Firefox
             and user-installed software (Go, Rust, Vulkan SDK, …). This maximizes SBOM transparency
             and supply-chain auditability.
           </li>
           <li><strong>SELinux is excluded intentionally to keep the TCB minimal.</strong></li>
           <li>
-            <strong>AI-native security audit pipeline</strong> — Kan-Linux embeds LLM-powered
+            <strong>AI-native security audit pipeline</strong> --- Kan-Linux embeds LLM-powered
             source-level security auditing (GLM-5.3 and other high-capability models) as a
             mandatory pre-compilation gate, complementing human review. Security validation
             shifts from post-hoc binary scanning to source-code admission review.
           </li>
           <li> Kan-Linux <strong>starts with zero external network activity by default</strong>. No silent update checks, no telemetry, no phone-home. Kan-Linux only talks when you tell it to. <strong>Verify it yourself with the bundled Wireshark</strong>. More advanced hardening is planned.
+          </li>
+          <li>
+              Protection in white-box environment. Our white-box protection works entirely offline and does not depend on public servers.
           </li>
         </ul>
 
